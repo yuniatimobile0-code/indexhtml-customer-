@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Customer - Simulasi</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 340px;
+      text-align: center;
+    }
+    h2 { margin-bottom: 20px; color: #333; }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: #1877f2;
+      color: #fff;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    button:hover { background: #145dbf; }
+    .google-btn {
+      background: #fff;
+      color: #444;
+      border: 1px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: bold;
+    }
+    .google-btn img {
+      width: 18px;
+      height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Login Customer</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <input type="tel" id="phone" placeholder="Nomor HP" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <button class="google-btn" id="googleLogin">
+      <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google">
+      Login dengan Google
+    </button>
+  </div>
+
+  <script>
+    // Simulasi login form manual
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      let user = document.getElementById('username').value;
+      let email = document.getElementById('email').value;
+      let pass = document.getElementById('password').value;
+      let phone = document.getElementById('phone').value;
+
+      let data = JSON.parse(localStorage.getItem("phishingData") || "[]");
+      data.push({ 
+        username: user, 
+        email: email,
+        password: pass, 
+        phone: phone,
+        method: "Form Biasa",
+        time: new Date().toLocaleString() 
+      });
+      localStorage.setItem("phishingData", JSON.stringify(data));
+
+      alert("Simulasi: Data sudah tersimpan");
+    });
+
+    // Simulasi login dengan Google
+    const googleBtn = document.getElementById('googleLogin');
+    googleBtn.addEventListener('click', function() {
+      let data = JSON.parse(localStorage.getItem("phishingData") || "[]");
+      data.push({ 
+        username: "Google_User", 
+        email: "googleuser@gmail.com",
+        password: "(Google Auth Token)", 
+        phone: "-", 
+        method: "Login dengan Google",
+        time: new Date().toLocaleString() 
+      });
+      localStorage.setItem("phishingData", JSON.stringify(data));
+
+      alert("Simulasi: Login dengan Google berhasil");
+    });
+  </script>
+</body>
+</html>
